@@ -11,8 +11,28 @@ import { Building2, Send, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { chatTriagem, criarDemanda, type ChatMessage } from "@/server/ouvidoria.functions";
 
+function ChatErrorBoundary({ error, reset }: { error: Error; reset: () => void }) {
+  return (
+    <div className="mx-auto max-w-2xl p-8">
+      <Card className="p-6 text-center">
+        <h1 className="text-xl font-bold">Tivemos um problema ao processar seu atendimento</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {error.message?.slice(0, 200) || "Erro inesperado. Tente novamente."}
+        </p>
+        <div className="mt-5 flex justify-center gap-2">
+          <Button onClick={reset}>Tentar novamente</Button>
+          <Button variant="outline" asChild>
+            <Link to="/">Voltar ao início</Link>
+          </Button>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
 export const Route = createFileRoute("/chat")({
   component: ChatPage,
+  errorComponent: ChatErrorBoundary,
   head: () => ({ meta: [{ title: "Abrir demanda — Ouvidoria Digital" }] }),
 });
 
@@ -53,23 +73,30 @@ function ChatPage() {
 
   async function iniciarConversa(e: React.FormEvent) {
     e.preventDefault();
-    console.log("[chat] iniciarConversa", { cidadao });
-    const nomeOk = cidadao.nome.trim().length >= 2;
-    const cpfOk = cidadao.cpf.trim().length >= 3;
-    const contatoOk = cidadao.contato.trim().length >= 3;
-    if (!nomeOk || !cpfOk || !contatoOk) {
-      const msg = "Preencha nome, CPF e contato (telefone ou e-mail) para continuar.";
-      setErroForm(msg);
-      toast.error(msg);
-      return;
+    try {
+      console.log("[chat] iniciarConversa", { cidadao });
+      const nomeOk = cidadao.nome.trim().length >= 2;
+      const cpfOk = cidadao.cpf.trim().length >= 3;
+      const contatoOk = cidadao.contato.trim().length >= 3;
+      if (!nomeOk || !cpfOk || !contatoOk) {
+        const msg = "Preencha nome, CPF e contato (telefone ou e-mail) para continuar.";
+        setErroForm(msg);
+        toast.error(msg);
+        return;
+      }
+      setErroForm(null);
+      const primeiroNome = (cidadao.nome.trim().split(" ")[0] ?? "amigo(a)") || "amigo(a)";
+      const initial: ChatMessage = {
+        role: "assistant",
+        content: `Olá, ${primeiroNome}! Sou o Ouvidor Digital da Prefeitura. Conte-me o que está acontecendo: qual é o problema, onde aconteceu e há quanto tempo?`,
+      };
+      setMessages([initial]);
+      setStep("conversando");
+    } catch (err) {
+      console.error("[chat] iniciarConversa erro", err);
+      setErroForm("Não foi possível iniciar o atendimento. Tente novamente.");
+      toast.error("Não foi possível iniciar o atendimento.");
     }
-    setErroForm(null);
-    setStep("conversando");
-    const initial: ChatMessage = {
-      role: "assistant",
-      content: `Olá, ${cidadao.nome.split(" ")[0]}! Sou o Ouvidor Digital da Prefeitura. Conte-me o que está acontecendo: qual é o problema, onde aconteceu e há quanto tempo?`,
-    };
-    setMessages([initial]);
   }
 
   async function enviar() {
