@@ -42,6 +42,13 @@ export const Route = createRootRoute({
         content: "Canal oficial de ouvidoria com atendimento por IA e acompanhamento por protocolo.",
       },
       { property: "og:type", content: "website" },
+      { name: "twitter:title", content: "Ouvidoria Digital — Prefeitura Municipal" },
+      { name: "description", content: "Prefeitura Conecta AI is an interactive digital ombudsman chatbot for municipalities." },
+      { property: "og:description", content: "Prefeitura Conecta AI is an interactive digital ombudsman chatbot for municipalities." },
+      { name: "twitter:description", content: "Prefeitura Conecta AI is an interactive digital ombudsman chatbot for municipalities." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f9ed47a5-4b15-432b-8000-806b76e9687b/id-preview-b3816184--16cd479d-eb2e-4f70-a577-cc6e2e58b597.lovable.app-1777634945020.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f9ed47a5-4b15-432b-8000-806b76e9687b/id-preview-b3816184--16cd479d-eb2e-4f70-a577-cc6e2e58b597.lovable.app-1777634945020.png" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       {
