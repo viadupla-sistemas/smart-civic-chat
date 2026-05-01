@@ -23,7 +23,7 @@ export type TriagemResult = {
 const chatSchema = z.object({
   cidadao: z.object({
     nome: z.string().min(1).max(120),
-    cpf: z.string().min(11).max(20),
+    cpf: z.string().min(1).max(20),
     contato: z.string().min(3).max(120),
   }),
   messages: z
@@ -206,7 +206,7 @@ Quando você tiver informações suficientes para protocolar a demanda, chame a 
 const criarDemandaSchema = z.object({
   cidadao: z.object({
     nome: z.string().min(1).max(120),
-    cpf: z.string().min(11).max(20),
+    cpf: z.string().min(1).max(20),
     contato: z.string().min(3).max(120),
   }),
   titulo: z.string().min(1).max(200),
@@ -294,7 +294,7 @@ export const criarDemanda = createServerFn({ method: "POST" })
 // ============================================================
 const consultaSchema = z.object({
   protocolo: z.string().min(3).max(50),
-  cpf: z.string().min(11).max(20),
+  cpf: z.string().min(1).max(20),
 });
 
 export const consultarProtocolo = createServerFn({ method: "POST" })
