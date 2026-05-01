@@ -160,7 +160,7 @@ function ChatPage() {
             <p className="mt-1 text-sm text-muted-foreground">
               Precisamos dos seus dados básicos para registrar a demanda. Eles não serão divulgados.
             </p>
-            <form onSubmit={iniciarConversa} className="mt-5 space-y-4">
+            <form onSubmit={iniciarConversa} noValidate className="mt-5 space-y-4">
               <div>
                 <Label htmlFor="nome">Nome completo</Label>
                 <Input
@@ -168,7 +168,6 @@ function ChatPage() {
                   value={cidadao.nome}
                   onChange={(e) => setCidadao({ ...cidadao, nome: e.target.value })}
                   maxLength={120}
-                  required
                 />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -177,10 +176,10 @@ function ChatPage() {
                   <Input
                     id="cpf"
                     value={cidadao.cpf}
-                    onChange={(e) => setCidadao({ ...cidadao, cpf: e.target.value })}
+                    onChange={(e) => setCidadao({ ...cidadao, cpf: formatarCpf(e.target.value) })}
                     placeholder="000.000.000-00"
-                    maxLength={20}
-                    required
+                    inputMode="numeric"
+                    maxLength={14}
                   />
                 </div>
                 <div>
@@ -190,13 +189,20 @@ function ChatPage() {
                     value={cidadao.contato}
                     onChange={(e) => setCidadao({ ...cidadao, contato: e.target.value })}
                     maxLength={120}
-                    required
                   />
                 </div>
               </div>
+              {erroForm && (
+                <p className="text-sm text-destructive" role="alert">
+                  {erroForm}
+                </p>
+              )}
               <Button type="submit" className="w-full">
                 Começar atendimento
               </Button>
+              <p className="text-xs text-muted-foreground">
+                Modo demonstração: pode usar dados fictícios.
+              </p>
             </form>
           </Card>
         )}
