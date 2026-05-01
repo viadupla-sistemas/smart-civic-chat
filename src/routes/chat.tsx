@@ -33,7 +33,16 @@ function ChatPage() {
     secretariaNome: string;
   } | null>(null);
   const [protocoloFinal, setProtocoloFinal] = useState<string | null>(null);
+  const [erroForm, setErroForm] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  function formatarCpf(v: string) {
+    const d = v.replace(/\D/g, "").slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 6) return `${d.slice(0, 3)}.${d.slice(3)}`;
+    if (d.length <= 9) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
+    return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
+  }
 
   const chatFn = useServerFn(chatTriagem);
   const criarFn = useServerFn(criarDemanda);
@@ -44,10 +53,17 @@ function ChatPage() {
 
   async function iniciarConversa(e: React.FormEvent) {
     e.preventDefault();
-    if (!cidadao.nome.trim() || cidadao.cpf.replace(/\D/g, "").length < 11 || !cidadao.contato.trim()) {
-      toast.error("Preencha nome, CPF (11 dígitos) e contato.");
+    console.log("[chat] iniciarConversa", { cidadao });
+    const nomeOk = cidadao.nome.trim().length >= 2;
+    const cpfOk = cidadao.cpf.trim().length >= 3;
+    const contatoOk = cidadao.contato.trim().length >= 3;
+    if (!nomeOk || !cpfOk || !contatoOk) {
+      const msg = "Preencha nome, CPF e contato (telefone ou e-mail) para continuar.";
+      setErroForm(msg);
+      toast.error(msg);
       return;
     }
+    setErroForm(null);
     setStep("conversando");
     const initial: ChatMessage = {
       role: "assistant",
@@ -144,7 +160,7 @@ function ChatPage() {
             <p className="mt-1 text-sm text-muted-foreground">
               Precisamos dos seus dados básicos para registrar a demanda. Eles não serão divulgados.
             </p>
-            <form onSubmit={iniciarConversa} className="mt-5 space-y-4">
+            <form onSubmit={iniciarConversa} noValidate className="mt-5 space-y-4">
               <div>
                 <Label htmlFor="nome">Nome completo</Label>
                 <Input
@@ -152,7 +168,6 @@ function ChatPage() {
                   value={cidadao.nome}
                   onChange={(e) => setCidadao({ ...cidadao, nome: e.target.value })}
                   maxLength={120}
-                  required
                 />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -161,10 +176,10 @@ function ChatPage() {
                   <Input
                     id="cpf"
                     value={cidadao.cpf}
-                    onChange={(e) => setCidadao({ ...cidadao, cpf: e.target.value })}
+                    onChange={(e) => setCidadao({ ...cidadao, cpf: formatarCpf(e.target.value) })}
                     placeholder="000.000.000-00"
-                    maxLength={20}
-                    required
+                    inputMode="numeric"
+                    maxLength={14}
                   />
                 </div>
                 <div>
@@ -174,13 +189,20 @@ function ChatPage() {
                     value={cidadao.contato}
                     onChange={(e) => setCidadao({ ...cidadao, contato: e.target.value })}
                     maxLength={120}
-                    required
                   />
                 </div>
               </div>
+              {erroForm && (
+                <p className="text-sm text-destructive" role="alert">
+                  {erroForm}
+                </p>
+              )}
               <Button type="submit" className="w-full">
                 Começar atendimento
               </Button>
+              <p className="text-xs text-muted-foreground">
+                Modo demonstração: pode usar dados fictícios.
+              </p>
             </form>
           </Card>
         )}
