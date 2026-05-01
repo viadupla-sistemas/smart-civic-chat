@@ -14,16 +14,305 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      demandas: {
+        Row: {
+          categoria: string | null
+          cidadao_contato: string
+          cidadao_cpf: string
+          cidadao_nome: string
+          created_at: string
+          id: string
+          protocolo: string
+          responsavel_atual_id: string | null
+          responsavel_desde: string | null
+          resumo: string
+          secretaria_atual_id: string | null
+          status: Database["public"]["Enums"]["demanda_status"]
+          titulo: string
+          updated_at: string
+          urgencia: Database["public"]["Enums"]["urgencia"]
+        }
+        Insert: {
+          categoria?: string | null
+          cidadao_contato: string
+          cidadao_cpf: string
+          cidadao_nome: string
+          created_at?: string
+          id?: string
+          protocolo: string
+          responsavel_atual_id?: string | null
+          responsavel_desde?: string | null
+          resumo: string
+          secretaria_atual_id?: string | null
+          status?: Database["public"]["Enums"]["demanda_status"]
+          titulo: string
+          updated_at?: string
+          urgencia?: Database["public"]["Enums"]["urgencia"]
+        }
+        Update: {
+          categoria?: string | null
+          cidadao_contato?: string
+          cidadao_cpf?: string
+          cidadao_nome?: string
+          created_at?: string
+          id?: string
+          protocolo?: string
+          responsavel_atual_id?: string | null
+          responsavel_desde?: string | null
+          resumo?: string
+          secretaria_atual_id?: string | null
+          status?: Database["public"]["Enums"]["demanda_status"]
+          titulo?: string
+          updated_at?: string
+          urgencia?: Database["public"]["Enums"]["urgencia"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "demandas_responsavel_atual_id_fkey"
+            columns: ["responsavel_atual_id"]
+            isOneToOne: false
+            referencedRelation: "usuarios"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "demandas_secretaria_atual_id_fkey"
+            columns: ["secretaria_atual_id"]
+            isOneToOne: false
+            referencedRelation: "secretarias"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mensagens_chat: {
+        Row: {
+          conteudo: string
+          created_at: string
+          demanda_id: string
+          id: string
+          papel: string
+        }
+        Insert: {
+          conteudo: string
+          created_at?: string
+          demanda_id: string
+          id?: string
+          papel: string
+        }
+        Update: {
+          conteudo?: string
+          created_at?: string
+          demanda_id?: string
+          id?: string
+          papel?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mensagens_chat_demanda_id_fkey"
+            columns: ["demanda_id"]
+            isOneToOne: false
+            referencedRelation: "demandas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      movimentacoes: {
+        Row: {
+          created_at: string
+          de_secretaria_id: string | null
+          de_usuario_id: string | null
+          demanda_id: string
+          id: string
+          metadata: Json | null
+          observacao: string | null
+          para_secretaria_id: string | null
+          para_usuario_id: string | null
+          tipo: Database["public"]["Enums"]["movimentacao_tipo"]
+        }
+        Insert: {
+          created_at?: string
+          de_secretaria_id?: string | null
+          de_usuario_id?: string | null
+          demanda_id: string
+          id?: string
+          metadata?: Json | null
+          observacao?: string | null
+          para_secretaria_id?: string | null
+          para_usuario_id?: string | null
+          tipo: Database["public"]["Enums"]["movimentacao_tipo"]
+        }
+        Update: {
+          created_at?: string
+          de_secretaria_id?: string | null
+          de_usuario_id?: string | null
+          demanda_id?: string
+          id?: string
+          metadata?: Json | null
+          observacao?: string | null
+          para_secretaria_id?: string | null
+          para_usuario_id?: string | null
+          tipo?: Database["public"]["Enums"]["movimentacao_tipo"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "movimentacoes_de_secretaria_id_fkey"
+            columns: ["de_secretaria_id"]
+            isOneToOne: false
+            referencedRelation: "secretarias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movimentacoes_de_usuario_id_fkey"
+            columns: ["de_usuario_id"]
+            isOneToOne: false
+            referencedRelation: "usuarios"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movimentacoes_demanda_id_fkey"
+            columns: ["demanda_id"]
+            isOneToOne: false
+            referencedRelation: "demandas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movimentacoes_para_secretaria_id_fkey"
+            columns: ["para_secretaria_id"]
+            isOneToOne: false
+            referencedRelation: "secretarias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movimentacoes_para_usuario_id_fkey"
+            columns: ["para_usuario_id"]
+            isOneToOne: false
+            referencedRelation: "usuarios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      respostas: {
+        Row: {
+          autor_id: string
+          conteudo: string
+          created_at: string
+          demanda_id: string
+          id: string
+        }
+        Insert: {
+          autor_id: string
+          conteudo: string
+          created_at?: string
+          demanda_id: string
+          id?: string
+        }
+        Update: {
+          autor_id?: string
+          conteudo?: string
+          created_at?: string
+          demanda_id?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "respostas_autor_id_fkey"
+            columns: ["autor_id"]
+            isOneToOne: false
+            referencedRelation: "usuarios"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "respostas_demanda_id_fkey"
+            columns: ["demanda_id"]
+            isOneToOne: false
+            referencedRelation: "demandas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      secretarias: {
+        Row: {
+          created_at: string
+          descricao: string | null
+          id: string
+          nome: string
+        }
+        Insert: {
+          created_at?: string
+          descricao?: string | null
+          id?: string
+          nome: string
+        }
+        Update: {
+          created_at?: string
+          descricao?: string | null
+          id?: string
+          nome?: string
+        }
+        Relationships: []
+      }
+      usuarios: {
+        Row: {
+          cargo: string
+          created_at: string
+          email: string
+          id: string
+          nome: string
+          papel: Database["public"]["Enums"]["user_role"]
+          secretaria_id: string | null
+        }
+        Insert: {
+          cargo: string
+          created_at?: string
+          email: string
+          id?: string
+          nome: string
+          papel: Database["public"]["Enums"]["user_role"]
+          secretaria_id?: string | null
+        }
+        Update: {
+          cargo?: string
+          created_at?: string
+          email?: string
+          id?: string
+          nome?: string
+          papel?: Database["public"]["Enums"]["user_role"]
+          secretaria_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "usuarios_secretaria_id_fkey"
+            columns: ["secretaria_id"]
+            isOneToOne: false
+            referencedRelation: "secretarias"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      gerar_protocolo: { Args: never; Returns: string }
     }
     Enums: {
-      [_ in never]: never
+      demanda_status:
+        | "aberta"
+        | "em_andamento"
+        | "respondida"
+        | "encaminhada"
+        | "resolvida"
+      movimentacao_tipo:
+        | "criada"
+        | "classificada_ia"
+        | "atribuida"
+        | "visualizada"
+        | "respondida"
+        | "encaminhada"
+        | "status_alterado"
+        | "resolvida"
+      urgencia: "baixa" | "media" | "alta"
+      user_role: "prefeito" | "secretario"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +439,26 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      demanda_status: [
+        "aberta",
+        "em_andamento",
+        "respondida",
+        "encaminhada",
+        "resolvida",
+      ],
+      movimentacao_tipo: [
+        "criada",
+        "classificada_ia",
+        "atribuida",
+        "visualizada",
+        "respondida",
+        "encaminhada",
+        "status_alterado",
+        "resolvida",
+      ],
+      urgencia: ["baixa", "media", "alta"],
+      user_role: ["prefeito", "secretario"],
+    },
   },
 } as const
