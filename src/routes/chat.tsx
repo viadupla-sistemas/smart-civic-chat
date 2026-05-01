@@ -53,10 +53,17 @@ function ChatPage() {
 
   async function iniciarConversa(e: React.FormEvent) {
     e.preventDefault();
-    if (!cidadao.nome.trim() || cidadao.cpf.replace(/\D/g, "").length < 11 || !cidadao.contato.trim()) {
-      toast.error("Preencha nome, CPF (11 dígitos) e contato.");
+    console.log("[chat] iniciarConversa", { cidadao });
+    const nomeOk = cidadao.nome.trim().length >= 2;
+    const cpfOk = cidadao.cpf.trim().length >= 3;
+    const contatoOk = cidadao.contato.trim().length >= 3;
+    if (!nomeOk || !cpfOk || !contatoOk) {
+      const msg = "Preencha nome, CPF e contato (telefone ou e-mail) para continuar.";
+      setErroForm(msg);
+      toast.error(msg);
       return;
     }
+    setErroForm(null);
     setStep("conversando");
     const initial: ChatMessage = {
       role: "assistant",
