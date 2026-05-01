@@ -73,23 +73,30 @@ function ChatPage() {
 
   async function iniciarConversa(e: React.FormEvent) {
     e.preventDefault();
-    console.log("[chat] iniciarConversa", { cidadao });
-    const nomeOk = cidadao.nome.trim().length >= 2;
-    const cpfOk = cidadao.cpf.trim().length >= 3;
-    const contatoOk = cidadao.contato.trim().length >= 3;
-    if (!nomeOk || !cpfOk || !contatoOk) {
-      const msg = "Preencha nome, CPF e contato (telefone ou e-mail) para continuar.";
-      setErroForm(msg);
-      toast.error(msg);
-      return;
+    try {
+      console.log("[chat] iniciarConversa", { cidadao });
+      const nomeOk = cidadao.nome.trim().length >= 2;
+      const cpfOk = cidadao.cpf.trim().length >= 3;
+      const contatoOk = cidadao.contato.trim().length >= 3;
+      if (!nomeOk || !cpfOk || !contatoOk) {
+        const msg = "Preencha nome, CPF e contato (telefone ou e-mail) para continuar.";
+        setErroForm(msg);
+        toast.error(msg);
+        return;
+      }
+      setErroForm(null);
+      const primeiroNome = (cidadao.nome.trim().split(" ")[0] ?? "amigo(a)") || "amigo(a)";
+      const initial: ChatMessage = {
+        role: "assistant",
+        content: `Olá, ${primeiroNome}! Sou o Ouvidor Digital da Prefeitura. Conte-me o que está acontecendo: qual é o problema, onde aconteceu e há quanto tempo?`,
+      };
+      setMessages([initial]);
+      setStep("conversando");
+    } catch (err) {
+      console.error("[chat] iniciarConversa erro", err);
+      setErroForm("Não foi possível iniciar o atendimento. Tente novamente.");
+      toast.error("Não foi possível iniciar o atendimento.");
     }
-    setErroForm(null);
-    setStep("conversando");
-    const initial: ChatMessage = {
-      role: "assistant",
-      content: `Olá, ${cidadao.nome.split(" ")[0]}! Sou o Ouvidor Digital da Prefeitura. Conte-me o que está acontecendo: qual é o problema, onde aconteceu e há quanto tempo?`,
-    };
-    setMessages([initial]);
   }
 
   async function enviar() {
