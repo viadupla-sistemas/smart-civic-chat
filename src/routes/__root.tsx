@@ -53,20 +53,20 @@ export const Route = createRootRoute({
       {
         rel: "icon",
         type: "image/x-icon",
-        href: "/favicon.ico",
+        href: "/favicon-prefeitura-v2.ico",
       },
       {
         rel: "icon",
         type: "image/png",
-        href: "/favicon.png",
+        href: "/favicon-prefeitura-v2.png",
       },
       {
         rel: "shortcut icon",
-        href: "/favicon.ico",
+        href: "/favicon-prefeitura-v2.ico",
       },
       {
         rel: "apple-touch-icon",
-        href: "/favicon.png",
+        href: "/favicon-prefeitura-v2.png",
       },
     ],
   }),
