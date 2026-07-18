@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useNavigate } from "@tanstack/react-router";
-import { obterUsuario } from "@/server/ouvidoria.functions";
+import { obterUsuario } from "@/lib/ouvidoria.functions";
 import { getSessionUserId } from "@/lib/auth-storage";
 
 type Usuario = {

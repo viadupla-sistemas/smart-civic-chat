@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Building2, Crown, UserCircle2, MessageSquareText } from "lucide-react";
-import { listarUsuarios } from "@/server/ouvidoria.functions";
+import { listarUsuarios } from "@/lib/ouvidoria.functions";
 import { setSessionUserId } from "@/lib/auth-storage";
 
 export const Route = createFileRoute("/login")({

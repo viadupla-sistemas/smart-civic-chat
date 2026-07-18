@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Building2, Send, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
-import { chatTriagem, criarDemanda, type ChatMessage } from "@/server/ouvidoria.functions";
+import { chatTriagem, criarDemanda, type ChatMessage } from "@/lib/ouvidoria.functions";
 
 function ChatErrorBoundary({ error, reset }: { error: Error; reset: () => void }) {
   return (
