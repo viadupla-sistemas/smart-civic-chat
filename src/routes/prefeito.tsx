@@ -6,7 +6,7 @@ import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { PainelHeader } from "@/components/PainelHeader";
 import { Card } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
-import { dashboardPrefeito } from "@/server/ouvidoria.functions";
+import { dashboardPrefeito } from "@/lib/ouvidoria.functions";
 import { ListaDemandas, DetalheDemanda } from "./secretario";
 import { statusLabel } from "@/lib/format";
 

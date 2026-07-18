@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Building2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { consultarProtocolo } from "@/server/ouvidoria.functions";
+import { consultarProtocolo } from "@/lib/ouvidoria.functions";
 import { StatusBadge } from "@/components/StatusBadge";
 import { formatDateTime } from "@/lib/format";
 

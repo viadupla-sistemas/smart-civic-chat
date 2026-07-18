@@ -32,7 +32,7 @@ import {
   encaminharDemanda,
   assumirDemanda,
   listarUsuarios,
-} from "@/server/ouvidoria.functions";
+} from "@/lib/ouvidoria.functions";
 import { toast } from "sonner";
 import { ArrowLeft, Send, UserCheck, Loader2 } from "lucide-react";
 
