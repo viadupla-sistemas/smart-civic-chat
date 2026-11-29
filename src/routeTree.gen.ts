@@ -9,31 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SecretarioRouteImport } from './routes/secretario'
-import { Route as ProtocoloRouteImport } from './routes/protocolo'
-import { Route as PrefeitoRouteImport } from './routes/prefeito'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as ChatRouteImport } from './routes/chat'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChatRouteImport } from './routes/chat'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PrefeitoRouteImport } from './routes/prefeito'
+import { Route as ProtocoloRouteImport } from './routes/protocolo'
+import { Route as SecretarioRouteImport } from './routes/secretario'
 
-const SecretarioRoute = SecretarioRouteImport.update({
-  id: '/secretario',
-  path: '/secretario',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProtocoloRoute = ProtocoloRouteImport.update({
-  id: '/protocolo',
-  path: '/protocolo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrefeitoRoute = PrefeitoRouteImport.update({
-  id: '/prefeito',
-  path: '/prefeito',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChatRoute = ChatRouteImport.update({
@@ -41,15 +27,36 @@ const ChatRoute = ChatRouteImport.update({
   path: '/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrefeitoRoute = PrefeitoRouteImport.update({
+  id: '/prefeito',
+  path: '/prefeito',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProtocoloRoute = ProtocoloRouteImport.update({
+  id: '/protocolo',
+  path: '/protocolo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecretarioRoute = SecretarioRouteImport.update({
+  id: '/secretario',
+  path: '/secretario',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/chat': typeof ChatRoute
+  '/demo': typeof DemoRoute
   '/login': typeof LoginRoute
   '/prefeito': typeof PrefeitoRoute
   '/protocolo': typeof ProtocoloRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/chat': typeof ChatRoute
+  '/demo': typeof DemoRoute
   '/login': typeof LoginRoute
   '/prefeito': typeof PrefeitoRoute
   '/protocolo': typeof ProtocoloRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/chat': typeof ChatRoute
+  '/demo': typeof DemoRoute
   '/login': typeof LoginRoute
   '/prefeito': typeof PrefeitoRoute
   '/protocolo': typeof ProtocoloRoute
@@ -77,16 +86,25 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/chat'
+    | '/demo'
     | '/login'
     | '/prefeito'
     | '/protocolo'
     | '/secretario'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/chat' | '/login' | '/prefeito' | '/protocolo' | '/secretario'
+  to:
+    | '/'
+    | '/chat'
+    | '/demo'
+    | '/login'
+    | '/prefeito'
+    | '/protocolo'
+    | '/secretario'
   id:
     | '__root__'
     | '/'
     | '/chat'
+    | '/demo'
     | '/login'
     | '/prefeito'
     | '/protocolo'
@@ -96,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ChatRoute: typeof ChatRoute
+  DemoRoute: typeof DemoRoute
   LoginRoute: typeof LoginRoute
   PrefeitoRoute: typeof PrefeitoRoute
   ProtocoloRoute: typeof ProtocoloRoute
@@ -104,32 +123,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/secretario': {
-      id: '/secretario'
-      path: '/secretario'
-      fullPath: '/secretario'
-      preLoaderRoute: typeof SecretarioRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/protocolo': {
-      id: '/protocolo'
-      path: '/protocolo'
-      fullPath: '/protocolo'
-      preLoaderRoute: typeof ProtocoloRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/prefeito': {
-      id: '/prefeito'
-      path: '/prefeito'
-      fullPath: '/prefeito'
-      preLoaderRoute: typeof PrefeitoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chat': {
@@ -139,11 +137,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prefeito': {
+      id: '/prefeito'
+      path: '/prefeito'
+      fullPath: '/prefeito'
+      preLoaderRoute: typeof PrefeitoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/protocolo': {
+      id: '/protocolo'
+      path: '/protocolo'
+      fullPath: '/protocolo'
+      preLoaderRoute: typeof ProtocoloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/secretario': {
+      id: '/secretario'
+      path: '/secretario'
+      fullPath: '/secretario'
+      preLoaderRoute: typeof SecretarioRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -152,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChatRoute: ChatRoute,
+  DemoRoute: DemoRoute,
   LoginRoute: LoginRoute,
   PrefeitoRoute: PrefeitoRoute,
   ProtocoloRoute: ProtocoloRoute,
@@ -160,3 +187,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

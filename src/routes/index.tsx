@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { MessageSquareText, Search, Building2, ShieldCheck } from "lucide-react";
+import { MessageSquareText, Search, Building2, ShieldCheck, Play } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -25,9 +25,17 @@ function Index() {
               <p className="text-xs text-muted-foreground">Prefeitura Municipal</p>
             </div>
           </div>
-          <Link to="/login" className="text-sm text-muted-foreground hover:text-foreground">
-            Acesso interno
-          </Link>
+          <div className="flex items-center gap-4">
+            <Button asChild size="sm" variant="outline">
+              <Link to="/demo">
+                <Play className="mr-1.5 h-3.5 w-3.5" />
+                Modo Apresentação
+              </Link>
+            </Button>
+            <Link to="/login" className="text-sm text-muted-foreground hover:text-foreground">
+              Acesso interno
+            </Link>
+          </div>
         </div>
       </header>
 
