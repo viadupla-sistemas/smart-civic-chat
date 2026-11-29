@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, type ErrorComponentProps } from "@tanstack/react-router";
 import { useState, useRef, useEffect } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
@@ -11,13 +11,14 @@ import { Building2, Send, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { chatTriagem, criarDemanda, type ChatMessage } from "@/lib/ouvidoria.functions";
 
-function ChatErrorBoundary({ error, reset }: { error: Error; reset: () => void }) {
+function ChatErrorBoundary({ error, reset }: ErrorComponentProps) {
+  const errorMessage = error instanceof Error ? error.message : "";
   return (
     <div className="mx-auto max-w-2xl p-8">
       <Card className="p-6 text-center">
         <h1 className="text-xl font-bold">Tivemos um problema ao processar seu atendimento</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          {error.message?.slice(0, 200) || "Erro inesperado. Tente novamente."}
+          {errorMessage.slice(0, 200) || "Erro inesperado. Tente novamente."}
         </p>
         <div className="mt-5 flex justify-center gap-2">
           <Button onClick={reset}>Tentar novamente</Button>
